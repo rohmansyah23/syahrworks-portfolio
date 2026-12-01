@@ -1,14 +1,30 @@
 import Link from "next/link";
 import { ArrowUpRight, FolderGit2, GitFork, Star } from "lucide-react";
-import { getPinnedRepos } from "@/lib/github";
+import { getPinnedRepos, type PinnedReposStatus } from "@/lib/github";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import SectionHeader from "@/components/home/SectionHeader";
 
 export const revalidate = 3600;
 
+const GITHUB_PROFILE_URL = "https://github.com/rohmansyah23";
+
 export default async function PinnedRepos({ lang }: { lang: Locale }) {
   const t = getDictionary(lang);
-  const repos = await getPinnedRepos();
+  const { repos, status, degraded } = await getPinnedRepos();
+
+  // Detail penyebab hanya untuk dev; pengunjung produksi cukup lihat pesan netral.
+  const diagnostics: Record<Exclude<PinnedReposStatus, "ok">, string> = {
+    "no-token": t.pinnedReposNoToken,
+    unauthorized: t.pinnedReposUnauthorized,
+    "api-error": t.pinnedReposApiError,
+    empty: t.pinnedReposEmpty,
+  };
+  const notice =
+    status === "ok"
+      ? null
+      : process.env.NODE_ENV === "production"
+        ? t.pinnedReposSnapshotNote
+        : diagnostics[status];
 
   return (
     <section className="border-b border-border">
@@ -22,7 +38,7 @@ export default async function PinnedRepos({ lang }: { lang: Locale }) {
             className="mb-0"
           />
           <Link
-            href="https://github.com/rohmansyah23"
+            href={GITHUB_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground"
@@ -32,15 +48,39 @@ export default async function PinnedRepos({ lang }: { lang: Locale }) {
           </Link>
         </div>
 
+        {degraded && notice && (
+          <p className="micro-label mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
+            <span>{notice}</span>
+            <Link
+              href={GITHUB_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 text-foreground underline decoration-border underline-offset-4 transition-colors duration-200 hover:decoration-foreground"
+            >
+              {t.pinnedReposOpenProfile}
+              <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </p>
+        )}
+
         {repos.length === 0 ? (
-          /* Fallback wajib: tampilkan pesan ringan, build tidak crash */
-          <div className="mt-12 flex flex-col gap-3 border border-border bg-card p-10 text-center">
+          /* Fallback terakhir: snapshot pun kosong, build tetap tidak crash */
+          <div className="mt-12 flex flex-col items-center gap-4 border border-border bg-card p-10 text-center">
             <p className="micro-label text-muted-foreground">
               {t.pinnedReposUnavailable}
             </p>
             <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground">
               {t.pinnedReposFallback}
             </p>
+            <Link
+              href={GITHUB_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-2 inline-flex items-center gap-1.5 border border-border px-4 py-2 font-mono text-xs uppercase tracking-widest text-foreground transition-colors duration-200 hover:bg-muted"
+            >
+              {t.pinnedReposOpenProfile}
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
         ) : (
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -79,6 +79,13 @@ export type UIStrings = {
   pinnedReposUnavailable: string;
   pinnedReposFallback: string;
   pinnedReposNoDescription: string;
+  pinnedReposOpenProfile: string;
+  /* Status kegagalan GitHub (detail hanya tampil di dev; produksi pakai SnapshotNote) */
+  pinnedReposNoToken: string;
+  pinnedReposUnauthorized: string;
+  pinnedReposApiError: string;
+  pinnedReposEmpty: string;
+  pinnedReposSnapshotNote: string;
   /* Latest Blogs */
   latestBlogsLabel: string;
   latestBlogsTitle: string;

@@ -55,6 +55,13 @@ export const ui: UIStrings = {
   pinnedReposFallback:
     "Data repositori sedang tidak dapat dimuat. Silakan kunjungi profil GitHub saya untuk melihat semua proyek.",
   pinnedReposNoDescription: "Tidak ada deskripsi.",
+  pinnedReposOpenProfile: "Buka profil GitHub",
+  pinnedReposNoToken: "Token GitHub belum dikonfigurasi.",
+  pinnedReposUnauthorized: "Token GitHub ditolak (kadaluwarsa atau dicabut).",
+  pinnedReposApiError: "API GitHub tidak merespons dengan benar.",
+  pinnedReposEmpty: "Belum ada repositori yang di-pin di GitHub.",
+  pinnedReposSnapshotNote:
+    "Menampilkan snapshot tersimpan - data langsung tidak tersedia.",
   /* Latest Blogs */
   latestBlogsLabel: "Dari Blog",
   latestBlogsTitle: "Tulisan terbaru.",

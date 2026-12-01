@@ -55,6 +55,13 @@ export const ui: UIStrings = {
   pinnedReposFallback:
     "Repository data is currently unavailable. Please visit my GitHub profile to see all projects.",
   pinnedReposNoDescription: "No description provided.",
+  pinnedReposOpenProfile: "Open GitHub profile",
+  pinnedReposNoToken: "GitHub token is not configured.",
+  pinnedReposUnauthorized: "GitHub token was rejected (expired or revoked).",
+  pinnedReposApiError: "GitHub API did not respond properly.",
+  pinnedReposEmpty: "No repositories are pinned on GitHub yet.",
+  pinnedReposSnapshotNote:
+    "Showing a saved snapshot — live data is unavailable.",
   /* Latest Blogs */
   latestBlogsLabel: "From The Blog",
   latestBlogsTitle: "Latest writings.",

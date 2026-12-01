@@ -55,6 +55,7 @@ docs/                       # PRD.md, PROMPT.md (sumber spesifikasi), I18N.md, E
 - `projects` → 13 proyek: SyahrWorks Portfolio, CroCode, PawsCare, QC Mobile, Auto-Refresh Bot, Red Line Guardian AI, Pustaka Booking, AI Go, Eat Scroll, Taskbar Navigator, Catering Mama Akbar, Milagros Web, Shress. Field: role, techStack[], tags[] (kategori), githubUrl/liveUrl/docUrl, gallery[].
 - `blog` → slug, title, date, excerpt, coverImage, tags, category, readingTime, author, featured, body (markdown). Mulai 1–2 artikel.
 - `socials` → GitHub, Instagram, LinkedIn, YouTube, WhatsApp.
+- `pinnedRepos` → **snapshot manual** 6 repo GitHub di `data/pinnedRepos.ts`, dipakai sebagai fallback saat GitHub GraphQL gagal (token kosong/ditolak, rate limit, timeout, belum ada pin) supaya section Pinned Repos tidak pernah kosong. Perbarui file itu bila pin/angka bintang berubah. Setiap kegagalan di-log `[pinned-repos] <alasan>` ke console (terlihat di Vercel Logs); pesan penyebab spesifik hanya tampil di dev, produksi memakai teks netral (`pinnedReposSnapshotNote`).
 
 ## 6. Design System — "Editorial Anti-Slop" (referensi: tasteskill.dev)
 **Prinsip:** typography-led, whitespace besar, palet dibatasi, detail halus. Jangan membuat desain yang terlihat seperti "template AI generik".
@@ -95,3 +96,13 @@ docs/                       # PRD.md, PROMPT.md (sumber spesifikasi), I18N.md, E
 - [ ] `npm run build` LOLOS (build statis + `generateStaticParams`; PinnedRepos tidak menghambat build; tetap sukses tanpa env).
 - [ ] `npm run dev` manual test: 5 halaman, 404, dark/light toggle, responsive, filter Journey (5 tab), search+filter Blog + detail, filter Projects + modal + galeri, form kontak (validasi + toast), PinnedRepos tampil.
 - [ ] Anti-Slop Checklist §6 terpenuhi secara visual.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
